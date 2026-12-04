@@ -120,14 +120,15 @@
 
     /* 天地盘：字均收在格内，格内左上角标十二长生 */
     .pan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+           max-width: 400px; margin: 0 auto;
            grid-template-rows: repeat(4, minmax(0, 1fr));
            aspect-ratio: 1 / 1; width: 100%;
            border: 1px solid var(--line); }
     .pc { border-right: 1px solid var(--line2); border-bottom: 1px solid var(--line2); min-width: 0;
           display: flex; flex-direction: column; justify-content: space-between; padding: 5px 8px; }
-    .pc .jj { font-size: 40px; letter-spacing: 0; text-indent: 0; line-height: 1.2; color: #262220; text-align: center; }
+    .pc .jj { font-size: 35px; letter-spacing: 0; text-indent: 0; line-height: 1.2; color: #262220; text-align: center; }
     .pc .tz { flex: 1; display: flex; align-items: center; justify-content: center;
-              font-size: 30px; line-height: 1; }
+              font-size: 26px; line-height: 1; }
     .pc .dg { display: flex; justify-content: space-between; align-items: flex-end;
               font-size: 13px; color: #7b746d; letter-spacing: 1px; }
     .pc .dg .sha { color: var(--red); letter-spacing: 0; font-size: 12px; opacity: .92; }
@@ -212,11 +213,11 @@
         .kec .yb { font-size: 8px; padding: 0 2px; }
         .kec.yong::after { width: 40px; margin-top: 2px; }
         /* 天地盘 */
-        .pan { grid-template-rows: repeat(4, 74px); }
+        .pan { grid-template-rows: repeat(4, 60px); max-width: 100%; }
         .pc { padding: 3px 4px; }
-        .pc .jj { font-size: 22px; line-height: 1.05; display: flex; align-items: center;
+        .pc .jj { font-size: 18px; line-height: 1.05; display: flex; align-items: center;
                   justify-content: center; }
-        .pc .tz { font-size: 21px; }
+        .pc .tz { font-size: 17px; }
         .pc .dg { position: relative; display: block; min-height: 16px; font-size: 9px;
                   letter-spacing: 0; }
         .pc .dg > span:first-child { position: absolute; right: 0; bottom: 0; }
@@ -224,7 +225,7 @@
                          flex-wrap: wrap; gap: 1px 3px; justify-content: flex-start;
                          width: calc(100% - 12px); }
         .pc .dg .sha { font-size: 8.5px; }
-        .pc .cs { left: 4px; top: 4px; font-size: 9.5px; }
+        .pc .cs { left: 4px; top: 4px; font-size: 9px; }
         .gsh .sc { width: 17px; height: 17px; font-size: 10px; }
         .pc.center { padding: 4px 6px; }
         .pc.center .rd { font-size: 10px; line-height: 1.5; }
