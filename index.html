@@ -236,10 +236,13 @@
         .pc.center .krow .fno { font-size: 8.5px; }
         /* 横向课盘退为单列：天地盘在上，三传、四课在下 */
         .board { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+        /* 手机上四课三传提到天地盘上方，先看课传再看盘 */
+        .br { order: -1; }
+        .bl { border-top: 1px solid var(--line2); padding-top: 7px; }
         .pan { aspect-ratio: auto; }
         .br { gap: 8px; }
         .board .ke { margin-bottom: 0; }
-        .bk { border-top: none; }
+        .bk { border-top: 1px solid var(--line2); margin: 1px 0; }
         .sign { margin-top: 2px; }
         .seal { padding: 2px 4px 3px; font-size: 9px; letter-spacing: 1px; text-indent: 1px; }
     }
