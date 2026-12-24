@@ -1,0 +1,26 @@
+name: sync-liuren-headspace-20261224
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-liuren-headspace-20261224.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify
+        run: |
+          curl -fsSL --max-time 90 --retry 2 'https://aka.doubaocdn.com/s/wOQk2EPk33' -o /tmp/liuren_index.html
+          echo 'ccda112833792523ecadcb80e111958fa11b482a40e1867dc52f33f6b6703216  /tmp/liuren_index.html' | sha256sum -c -
+          cp /tmp/liuren_index.html index.html
+      - name: Commit and push
+        run: |
+          git config user.name 'haoran123-sys'
+          git config user.email 'haoran123-sys@users.noreply.github.com'
+          git add index.html
+          git commit -m '大六壬标题与字号栏间距微调'
+          git push origin HEAD:main
