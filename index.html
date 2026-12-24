@@ -137,10 +137,10 @@
     .pc > .dg .shas { display: flex; gap: 1px; min-height: 0; flex-wrap: nowrap; align-items: center; justify-content: flex-end; }
     .pc > .dg .sc { width: 16px; height: 16px; font-size: 10px; }
     .pc.center { grid-column: 2 / 4; grid-row: 2 / 4; align-items: center; justify-content: center;
-                 text-align: center; padding: 12px; border-right: 1px solid var(--line2);
+                 text-align: center; padding: 10px; border-right: 1px solid var(--line2);
                  border-bottom: 1px solid var(--line2); }
     .pc.center .rd { font-size: 14px; color: var(--gray); letter-spacing: 1.5px; line-height: 1.9; }
-    .pc.center .kt { font-size: 30px; letter-spacing: 6px; text-indent: 5px; margin: 12px 0 10px; }
+    .pc.center .kt { font-size: 30px; letter-spacing: 6px; text-indent: 5px; margin: 10px 0 8px; }
     .pc.center .kt em { font-style: normal; font-size: 15px; letter-spacing: 1px; color: var(--gray);
                         margin-left: 8px; }
     .pc.center .sub { font-size: 12px; color: var(--gray); line-height: 2.1; letter-spacing: .5px; }
@@ -150,8 +150,8 @@
     .pc.center .krow > * { flex: 0 0 auto; white-space: nowrap; }
     .pc.center .krow .circ { font-size: 13px; padding: 0 9px; line-height: 1.5; letter-spacing: .5px; }
     .pc.center .krow .fno { color: var(--gray); font-size: 11.5px; letter-spacing: 0; }
-    .pc.center .knote { margin-top: 7px; font-size: 11.5px; color: var(--gray); line-height: 1.65;
-                        letter-spacing: .3px; padding: 0 5px; }
+    .pc.center .knote { margin-top: 5px; font-size: 11.5px; color: var(--gray); line-height: 1.6;
+                        letter-spacing: .3px; padding: 0 4px; }
 
     /* 尾注 */
     .note { max-width: 700px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid var(--line);
@@ -189,10 +189,14 @@
         .pc > .cs { left: 4px; top: 3px; font-size: 10px; }
         .pc > .dg { right: 4px; top: 2px; }
         .pc > .dg .sc { width: 14px; height: 14px; font-size: 9px; }
-        .pc.center .rd, .pc.center .krow, .pc.center .knote { display: none; }
-        .pc.center { padding: 8px 4px; }
-        .pc.center .kt { font-size: 24px; letter-spacing: 1px; margin: 0; }
-        .pc.center .kt em { font-size: 12px; margin-left: 3px; }
+        .pc.center .rd, .pc.center .knote { display: none; }
+        .pc.center { padding: 6px 3px; }
+        .pc.center .kt { font-size: 22px; letter-spacing: 1px; margin: 0 0 3px; }
+        .pc.center .kt em { font-size: 11px; margin-left: 2px; }
+        .pc.center .krow { flex-wrap: nowrap; gap: 3px; margin-top: 2px; font-size: 9.5px; letter-spacing: 0; line-height: 1.3; }
+        .pc.center .krow .tag { font-size: 9.5px; letter-spacing: 0; }
+        .pc.center .krow .circ { font-size: 9.5px; padding: 0 4px; line-height: 1.4; letter-spacing: 0; }
+        .pc.center .krow .fno { font-size: 9px; letter-spacing: 0; }
         .chuan { row-gap: 8px; width: 100%; }
         .cre { min-height: 48px; }
         .cre .bz { font-size: 36px; }
@@ -256,10 +260,16 @@
         .pc > .cs { left: 2px; top: 2px; font-size: 8.5px; }
         .pc > .dg { right: 2px; top: 1px; }
         .pc > .dg .sc { width: 11px; height: 11px; font-size: 8px; }
-        .pc.center { padding: 4px 3px; }
-        .pc.center .rd, .pc.center .krow, .pc.center .knote { display: none; }
-        .pc.center .kt { font-size: 15px; letter-spacing: .5px; line-height: 1.28; margin: 0; }
+        .pc.center { padding: 3px 2px; }
+        .pc.center .rd, .pc.center .knote { display: none; }
+        .pc.center .kt { font-size: 15px; letter-spacing: .5px; line-height: 1.22; margin: 0 0 2px; }
         .pc.center .kt em { font-size: 10px; margin-left: 2px; }
+        /* 中宫保留课经与毕法两行，窄屏改为上下紧凑排列 */
+        .pc.center .krow { flex-direction: column; align-items: center; gap: 0; margin-top: 2px;
+                           font-size: clamp(6.5px, 2.05vw, 8px); letter-spacing: 0; line-height: 1.25; }
+        .pc.center .krow .tag { font-size: inherit; letter-spacing: 0; line-height: 1.1; }
+        .pc.center .krow .circ { font-size: inherit; padding: 0 3px; line-height: 1.4; letter-spacing: 0; }
+        .pc.center .krow .fno { font-size: .9em; letter-spacing: 0; line-height: 1.1; }
         .ft { margin-top: 14px; padding-top: 10px; font-size: 11.5px; line-height: 1.8; }
         /* 手机沿用横向课盘：左天地盘，右上三传、右下四课 */
         .board { grid-template-columns: 50% minmax(0, 1fr); column-gap: 0; row-gap: 0;
@@ -272,6 +282,10 @@
         .bk { border-top: 1px solid var(--line2); margin: 0; }
         .sign { margin-top: 4px; }
         .seal { padding: 2px 4px 3px; font-size: 9px; letter-spacing: 1px; text-indent: 1px; }
+    }
+
+    @media (max-width: 360px) {
+        body.fs-xl .pc.center .krow { font-size: 5.8px; }
     }
 
     /* 在线版外壳 */
