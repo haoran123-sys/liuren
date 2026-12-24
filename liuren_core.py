@@ -4,9 +4,9 @@
 浩然大六壬神课 · 网页排盘
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 · 月将加时，天地盘 / 四课 / 三传 / 十二天将 / 旬遁 / 六亲 / 神煞 全出
-· 贵人用【甲戊庚牛羊】口诀：
-    甲戊庚牛羊，乙己鼠猴乡，丙丁猪鸡位，
-    壬癸兔蛇藏，六辛逢虎马，此是贵人方。
+· 贵人依《六壬大全》：甲戊庚牛羊，乙己鼠猴乡，丙丁猪鸡位，
+    壬癸兔蛇藏，六辛逢虎马（昼贵：甲戊庚丑、乙己子、丙丁亥、壬癸巳、辛午；
+    夜贵：甲戊庚未、乙己申、丙丁酉、壬癸卯、辛寅）。
 · 涉害取用【直取孟仲季】：见机（取四孟）→ 察微（取四仲）→ 缀瑕（取四季），
   不较涉害深浅，同组再等则刚日取干上神、柔日取支上神。
 
@@ -93,12 +93,14 @@ ZHONG_QI_TO_JIANG = {"雨水": "亥", "春分": "戌", "谷雨": "酉", "小满"
                      "夏至": "未", "大暑": "午", "处暑": "巳", "秋分": "辰",
                      "霜降": "卯", "小雪": "寅", "冬至": "丑", "大寒": "子"}
 
-# 贵人歌：甲戊庚牛羊，乙己鼠猴乡，丙丁猪鸡位，壬癸兔蛇藏，六辛逢虎马。
-# 每干为（昼贵 / 阳贵，夜贵 / 阴贵）
+# 贵人歌：甲戊庚牛羊，乙己鼠猴乡，丙丁猪鸡位，壬癸蛇兔藏，六辛逢虎马。
+# 每干为（昼贵，夜贵），依《六壬大全》：
+#   昼占（卯～申时）：甲戊庚丑、乙己子、丙丁亥、壬癸巳、辛午
+#   夜占（酉～寅时）：甲戊庚未、乙己申、丙丁酉、壬癸卯、辛寅
 GUI_TABLE = {
-    "甲": ("未", "丑"), "乙": ("申", "子"), "丙": ("酉", "亥"), "丁": ("亥", "酉"),
-    "戊": ("丑", "未"), "己": ("子", "申"), "庚": ("丑", "未"), "辛": ("寅", "午"),
-    "壬": ("卯", "巳"), "癸": ("巳", "卯"),
+    "甲": ("丑", "未"), "乙": ("子", "申"), "丙": ("亥", "酉"), "丁": ("亥", "酉"),
+    "戊": ("丑", "未"), "己": ("子", "申"), "庚": ("丑", "未"), "辛": ("午", "寅"),
+    "壬": ("巳", "卯"), "癸": ("巳", "卯"),
 }
 GUI_KOUJUE = "贵人歌：甲戊庚牛羊，乙己鼠猴乡，丙丁猪鸡位，壬癸兔蛇藏，六辛逢虎马，此是贵人方。"
 
@@ -658,6 +660,11 @@ class LiuRenChart:
                 f"取{chosen.label}上神「{chosen.shang}」发用（{kind}）")
             return
 
+        # 八专日（干支同位，四课只有两课）：有上下克照常取克；无克则不取遥克，直取八专
+        if JI_GONG[self.day_gan] == self.day_zhi:
+            self._chuan_bazhuan()
+            return
+
         # 无贼克 —— 遥克
         shang_ke_ri = [k for k in self.ke if self._ke(k.shang_wx, GAN_WX[self.day_gan])]
         ri_ke_shang = [k for k in self.ke if self._ke(GAN_WX[self.day_gan], k.shang_wx)]
@@ -675,11 +682,7 @@ class LiuRenChart:
                 f"取{chosen.label}上神「{chosen.shang}」发用（遥克·{kind}）")
             return
 
-        # 无克无遥 —— 八专 / 别责 / 昴星
-        jigong = JI_GONG[self.day_gan]
-        if jigong == self.day_zhi:
-            self._chuan_bazhuan()
-            return
+        # 无克无遥 —— 别责 / 昴星（八专已在遥克前处理）
         if self._si_ke_buquan():
             self._chuan_bieze()
             return
@@ -730,7 +733,7 @@ class LiuRenChart:
                                  f"八专无克：{why}发用，中末俱取干上神「{self.c1_up}」")
 
     def _chuan_bieze(self):
-        """别责：阳日取干合上神，阴日取支前三合上神；中末俱用干上神"""
+        """别责：阳日取干合上神，阴日取支前三合字本身；中末俱用干上神"""
         self.keti = "别责课"
         if GAN_YIN_YANG[self.day_gan] == "阳":
             he_gan = GAN_HE[self.day_gan]
@@ -739,8 +742,8 @@ class LiuRenChart:
             why = f"刚日取干合「{self.day_gan}合{he_gan}」（{he_gan}寄{he_gong}）上神「{first}」"
         else:
             sanhe = SAN_HE[self.day_zhi]
-            first = self.tian(sanhe)
-            why = f"柔日取支前三合「{self.day_zhi}→{sanhe}」上神「{first}」"
+            first = sanhe                       # 《六壬大全》：柔日取支前三合为初传（如未日取亥、酉日取丑）
+            why = f"柔日取支前三合字「{self.day_zhi}→{sanhe}」为初传"
         self.chuan = [Chuan(1, "初传", first), Chuan(2, "中传", self.c1_up),
                       Chuan(3, "末传", self.c1_up)]
         self.quyong_notes.append(f"四课不全（实只三课），又无克无遥，{why}发用，中末俱取干上神")
