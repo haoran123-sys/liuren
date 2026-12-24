@@ -1,0 +1,33 @@
+name: Sync site files
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-tools.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify and commit
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o index.html "https://aka.doubaocdn.com/s/9LuSVcIkt4"
+          echo "ca5047795a9a5921353ea29f7030a39847124a4b76ff33d4363a82a71c129190  index.html" | sha256sum -c -
+          curl -fsSL --retry 3 -o liuren.js "https://aka.doubaocdn.com/s/bV3jahmda4"
+          echo "f53683d8bfb6997e2c9fe4d593fe0099e5a5fe91f3311b1c0f2d3904aeee8620  liuren.js" | sha256sum -c -
+          curl -fsSL --retry 3 -o liuren_core.py "https://aka.doubaocdn.com/s/bmayPDn8iJ"
+          echo "cab71dcd24f2d2ebcc2c96620fa73c00d3431b6e7018d03560607b5e3f30a7fb  liuren_core.py" | sha256sum -c -
+          if git diff --quiet -- index.html liuren.js liuren_core.py; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html liuren.js liuren_core.py
+          git commit -m "chore: 更新大六壬排盘工具至 v2026.12.24（算法修订+界面优化）"
+          git push
