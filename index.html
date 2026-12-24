@@ -118,26 +118,20 @@
     .bk { border-top: 1px solid var(--line2); margin: 0; }
     .board .ke, .board .chuan { max-width: none; margin: 0; }
 
-    /* 天地盘：字均收在格内，格内左上角标十二长生 */
+    /* 天地盘：每格只列天将与天盘支，天将居中压在天盘支正上方 */
     .pan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
            max-width: 400px; margin: 0 auto;
            grid-template-rows: repeat(4, minmax(0, 1fr));
            aspect-ratio: 1 / 1; width: 100%;
            border: 1px solid var(--line); }
     .pc { border-right: 1px solid var(--line2); border-bottom: 1px solid var(--line2); min-width: 0;
-          display: flex; flex-direction: column; justify-content: space-between; padding: 5px 8px; }
-    .pc .jj { font-size: 22px; letter-spacing: 1px; text-indent: 0; line-height: 1.2; color: #7a6a5e; text-align: center; }
-    .pc .tz { flex: 1; display: flex; align-items: center; justify-content: center;
-              font-size: 31px; line-height: 1; }
-    .pc .dbz { position: absolute; right: 7px; top: 6px; font-size: 11px; color: #80766c;
-               letter-spacing: 0; line-height: 1; }
-    .pc .dg { display: flex; justify-content: space-between; align-items: flex-end;
-              font-size: 13px; color: #625c56; letter-spacing: 1px; }
-    .pc .dg .sha { color: var(--red); letter-spacing: 0; font-size: 12px; opacity: .92; }
-    .pc { position: relative; }
-    .pc .cs { position: absolute; left: 6px; top: 5px; font-style: normal;
-              color: rgba(156, 50, 50, .88); font-size: 12px; letter-spacing: 0;
-              line-height: 1; white-space: nowrap; }
+          position: relative; display: flex; flex-direction: column; align-items: center;
+          justify-content: center; padding: 5px 8px; text-align: center; }
+    .pc .jj { font-size: 22px; letter-spacing: 1px; text-indent: 0; line-height: 1.15;
+              color: #7a6a5e; text-align: center; }
+    .pc .tz { font-size: 36px; line-height: 1; margin-top: 6px; }
+    /* 地盘支、遁干、神煞、十二长生不上面，保留在 DOM 里供点按详情读取 */
+    .pc > .dbz, .pc > .dg, .pc > .cs { display: none !important; }
     .pc.center { grid-column: 2 / 4; grid-row: 2 / 4; align-items: center; justify-content: center;
                  text-align: center; padding: 12px; border-right: 1px solid var(--line2);
                  border-bottom: 1px solid var(--line2); }
@@ -184,18 +178,11 @@
     @media (min-width: 641px) and (max-width: 850px) {
         .board { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); column-gap: 16px; }
         .pan { max-width: 100%; }
-        .pc { padding: 4px 5px; display: grid; grid-template-columns: 18px minmax(0, 1fr);
-              grid-template-rows: 16px minmax(0, 1fr) 20px; align-items: center; }
-        .pc .jj { grid-column: 1; grid-row: 2; font-size: 17px; display: flex;
-                  align-items: center; justify-content: center; }
-        .pc .tz { grid-column: 2; grid-row: 2; font-size: 30px; }
-        .pc .dbz { font-size: 10px; right: 5px; top: 4px; }
-        .pc .cs { font-size: 11px; left: 5px; top: 4px; }
-        .pc .dg { grid-column: 1 / 3; grid-row: 3; font-size: 11px; }
-        .gsh .sc { width: 16px; height: 16px; font-size: 10px; }
+        .pc { padding: 4px 5px; }
+        .pc .jj { font-size: 17px; }
+        .pc .tz { font-size: 31px; margin-top: 3px; }
         .pc.center .rd, .pc.center .krow, .pc.center .knote { display: none; }
-        .pc.center { display: flex; flex-direction: column; align-items: center;
-                     justify-content: center; padding: 8px 4px; }
+        .pc.center { padding: 8px 4px; }
         .pc.center .kt { font-size: 24px; letter-spacing: 1px; margin: 0; }
         .pc.center .kt em { font-size: 12px; margin-left: 3px; }
         .chuan { grid-template-columns: 11% 17% 28% 19% 25%; column-gap: 0; width: 100%; }
@@ -256,25 +243,10 @@
         /* 天地盘：收在左侧，与右侧三传四课同处一框 */
         .pan { grid-template-rows: repeat(4, minmax(0, 1fr)); max-width: none; width: 100%;
                margin: 0; gap: 1px; background: var(--line); border: 0; }
-        .pc { padding: 2px 3px; border: 0; background: #fff;
-              display: grid; grid-template-columns: 12px minmax(0, 1fr);
-              grid-template-rows: 11px minmax(0, 1fr) 14px; align-items: center; }
-        .pc .jj { grid-column: 1; grid-row: 2; font-size: 11.5px; line-height: 1.05;
-                  display: flex; align-items: center; justify-content: center; }
-        .pc .tz { grid-column: 2; grid-row: 2; font-size: 24px; line-height: 1; }
-        .pc .dbz { right: 3px; top: 3px; font-size: 9px; }
-        .pc .dg { grid-column: 1 / 3; grid-row: 3; position: static;
-                  display: flex; justify-content: space-between;
-                  align-items: flex-end; min-height: 14px; font-size: 9px;
-                  letter-spacing: 0; gap: 1px; }
-        .pc .dg > span:first-child { position: static; }
-        .pc .dg .shas { position: static; display: flex; flex-wrap: nowrap;
-                         gap: 1px; justify-content: flex-end; width: auto; min-height: 0; }
-        .pc .dg .sha { font-size: 8.5px; }
-        .pc .cs { left: 3px; top: 3px; font-size: 9px; }
-        .gsh .sc { width: 13px; height: 13px; font-size: 8.5px; }
-        .pc.center { display: flex; flex-direction: column; align-items: center;
-                     justify-content: center; padding: 4px 3px; }
+        .pc { padding: 2px 3px; border: 0; background: #fff; }
+        .pc .jj { font-size: 14px; line-height: 1.15; }
+        .pc .tz { font-size: 27px; margin-top: 2px; }
+        .pc.center { padding: 4px 3px; }
         .pc.center .rd, .pc.center .krow, .pc.center .knote { display: none; }
         .pc.center .kt { font-size: 15px; letter-spacing: .5px; line-height: 1.28; margin: 0; }
         .pc.center .kt em { font-size: 10px; margin-left: 2px; }
@@ -705,7 +677,7 @@ APP.addEventListener('click', function(e){
     for(var i=0;i<shas.length;i++) sl.push(shas[i].textContent.trim());
     openSheet('<b>天盘「' + tian + '」加地盘「' + di + '」</b>　天将 <b>' + (JIANG_FULL[jiang] || jiang) + '</b>（' + jiang + '）<br>' +
       '地盘遁干 <b>' + (dun || '—') + '</b>　十二长生 <b>' + (cs || '—') + '</b>　神煞 <b>' + (sl.length ? sl.join(' · ') : '无') + '</b>' +
-      '<span class="hint">本格为天盘「' + tian + '」临地盘「' + di + '」之位；左上朱字为日干十二长生，右上小字为地盘支。</span>');
+      '<span class="hint">盘面只列天将与天盘支；地盘支、遁干、十二长生与神煞在此查看。</span>');
     return;
   }
   var kec = t && t.closest ? t.closest('.kec') : null;
