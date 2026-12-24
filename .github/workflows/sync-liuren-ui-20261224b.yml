@@ -1,0 +1,26 @@
+name: sync-liuren-ui-20261224b
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-liuren-ui-20261224b.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify
+        run: |
+          curl -fsSL --max-time 90 --retry 2 'https://aka.doubaocdn.com/s/zhDVcXY4Ug' -o /tmp/liuren_index.html
+          echo '447fcbfec27e8bfb33dbb1bdd06f68676be4754c48db477395172f3eff9d3afc  /tmp/liuren_index.html' | sha256sum -c -
+          cp /tmp/liuren_index.html index.html
+      - name: Commit and push
+        run: |
+          git config user.name 'haoran123-sys'
+          git config user.email 'haoran123-sys@users.noreply.github.com'
+          git add index.html
+          git commit -m '恢复长生沐浴临官空墓绝标注、三传四课对正、标题统一'
+          git push origin HEAD:main
