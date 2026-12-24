@@ -539,6 +539,60 @@ function lrSummary(){
     return L.join(NL);
   }catch(e){ return '浩然大六壬神课排盘' + NL + '起课时间 ' + INP.value; }
 }
+/* ===== 微信内置浏览器保存图片：先生成白底图，再长按保存 ===== */
+function isWeChatBrowser(){
+  return /MicroMessenger/i.test(navigator.userAgent || '');
+}
+function hideWxSavePreview(){
+  var box = document.getElementById('wxSaveBox');
+  if (box) box.classList.remove('on');
+  document.documentElement.style.overflow = '';
+  document.body.style.overflow = '';
+}
+function showWxSavePreview(url){
+  var box = document.getElementById('wxSaveBox');
+  if (!box){
+    var st = document.createElement('style');
+    st.id = 'wxSaveStyle';
+    st.textContent =
+      '#wxSaveBox{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;background:rgba(0,0,0,.72);}' +
+      '#wxSaveBox.on{display:flex;}' +
+      '#wxSaveBox .wxs-card{width:100%;max-width:560px;max-height:100%;background:#fff;border-radius:10px;padding:10px 10px 12px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;}' +
+      '#wxSaveBox .wxs-tip{flex:none;text-align:center;font:600 15px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1b1a18;letter-spacing:.3px;padding:4px 4px 8px;}' +
+      '#wxSaveBox .wxs-sub{display:block;font-weight:400;font-size:12px;color:#7a6a5e;margin-top:2px;}' +
+      '#wxSaveBox .wxs-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid #eee;background:#fff;text-align:center;}' +
+      '#wxSaveBox .wxs-scroll img{display:block;width:100%;height:auto;max-width:none;margin:0;border:0;-webkit-touch-callout:default;}' +
+      '#wxSaveBox .wxs-close{display:block;margin:10px auto 0;padding:11px 30px;min-height:44px;border:1px solid #d8d0c8;border-radius:6px;background:#fff;color:#333;font:15px/1.2 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;text-indent:0;cursor:pointer;}';
+    document.head.appendChild(st);
+    box = document.createElement('div');
+    box.id = 'wxSaveBox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', '保存排盘图片');
+    var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    box.innerHTML = '<div class="wxs-card">' +
+      '<div class="wxs-tip">' + (touch ? '长按下方图片，选择“保存图片”' : '右键点击下方图片，选择“图片另存为”') +
+      '<span class="wxs-sub">即可保存到相册，无需在浏览器打开</span></div>' +
+      '<div class="wxs-scroll"><img id="wxSaveImg" alt="白底排盘图"></div>' +
+      '<button type="button" class="wxs-close">关闭</button></div>';
+    document.body.appendChild(box);
+    box.querySelector('.wxs-close').addEventListener('click', hideWxSavePreview);
+  }
+  box.querySelector('#wxSaveImg').src = url;
+  box.classList.add('on');
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+}
+function deliverSaveImage(url, fn, btn, old){
+  window.__LAST_IMG = url;
+  if (isWeChatBrowser()){
+    showWxSavePreview(url);
+    if (btn){ btn.textContent = '长按保存'; setTimeout(function(){ btn.textContent = old; }, 1500); }
+    return;
+  }
+  var a = document.createElement('a'); a.href = url; a.download = fn;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  if (btn){ btn.textContent = '已存图'; setTimeout(function(){ btn.textContent = old; }, 1500); }
+}
 function saveLrImage(btn){
   if(!APP || !APP.querySelector('.pan')){ showErr('请先起课再存图'); return; }
   var old = btn ? btn.textContent : '';
@@ -578,10 +632,7 @@ function saveLrImage(btn){
         var url = cv.toDataURL('image/png');
         var d = new Date();
         var fn = '浩然大六壬_' + d.getFullYear() + pad(d.getMonth()+1) + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes()) + '.png';
-        var a = document.createElement('a'); a.href = url; a.download = fn;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        window.__LAST_IMG = url;
-        if(btn){ btn.textContent = '已存图'; setTimeout(function(){ btn.textContent = old; }, 1500); }
+        deliverSaveImage(url, fn, btn, old);
       }catch(e){ if(btn) btn.textContent = old; showErr('存图失败，可改用系统截图'); }
     };
     img.onerror = function(){ if(btn) btn.textContent = old; showErr('存图失败，可改用系统截图'); };
