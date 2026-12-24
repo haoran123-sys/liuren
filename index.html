@@ -180,6 +180,37 @@
             padding: 5px 7px 6px; line-height: 1.25; font-size: 12.5px; letter-spacing: 2px;
             text-indent: 2px; opacity: .92; }
 
+    /* 平板与手机横屏：横向课盘收窄但不出界 */
+    @media (min-width: 641px) and (max-width: 850px) {
+        .board { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); column-gap: 16px; }
+        .pan { max-width: 100%; }
+        .pc { padding: 4px 5px; display: grid; grid-template-columns: 18px minmax(0, 1fr);
+              grid-template-rows: 16px minmax(0, 1fr) 20px; align-items: center; }
+        .pc .jj { grid-column: 1; grid-row: 2; font-size: 17px; display: flex;
+                  align-items: center; justify-content: center; }
+        .pc .tz { grid-column: 2; grid-row: 2; font-size: 30px; }
+        .pc .dbz { font-size: 10px; right: 5px; top: 4px; }
+        .pc .cs { font-size: 11px; left: 5px; top: 4px; }
+        .pc .dg { grid-column: 1 / 3; grid-row: 3; font-size: 11px; }
+        .gsh .sc { width: 16px; height: 16px; font-size: 10px; }
+        .pc.center .rd, .pc.center .krow, .pc.center .knote { display: none; }
+        .pc.center { display: flex; flex-direction: column; align-items: center;
+                     justify-content: center; padding: 8px 4px; }
+        .pc.center .kt { font-size: 24px; letter-spacing: 1px; margin: 0; }
+        .pc.center .kt em { font-size: 12px; margin-left: 3px; }
+        .chuan { grid-template-columns: 11% 17% 28% 19% 25%; column-gap: 0; width: 100%; }
+        .cre .bz { font-size: 38px; }
+        .cre .bz i { font-size: 11px; }
+        .cre .lab, .cre .qn { font-size: 12px; }
+        .shas { flex-wrap: wrap; min-height: 20px; }
+        .sc { width: 18px; height: 18px; font-size: 11px; }
+        .kec .lab { font-size: 12px; }
+        .kec .jj { height: 24px; font-size: 17px; }
+        .kec .up { height: 46px; font-size: 38px; }
+        .kec .dn { height: 34px; font-size: 27px; }
+        .kec .nt { font-size: 10px; }
+    }
+
     @media (max-width: 640px) {
         body { padding: 12px 12px 16px; }
         .brand { gap: 9px; margin-bottom: 4px; }
@@ -202,62 +233,62 @@
         .pil .pz { font-size: 21px; line-height: 1.1; }
         .mlines { font-size: 10px; line-height: 1.5; letter-spacing: 0; text-align: left; }
         .mlines .k { letter-spacing: 0; }
-        /* 三传 */
-        .chuan { grid-template-columns: 18px 34px 84px 52px 50px;
-                 column-gap: 3px; row-gap: 1px; margin-bottom: 9px; }
-        .cre .bz { font-size: 22px; padding-bottom: 0; }
-        .cre .bz i { font-size: 10px; margin-right: 2px; }
+        /* 三传：收进右侧栏，五列紧凑排列 */
+        .chuan { grid-template-columns: 13px 26px 43px 19px minmax(0, 1fr);
+                 column-gap: 2px; row-gap: 5px; margin: 0; width: 100%; }
+        .cre .bz { font-size: 24px; padding-bottom: 0; }
+        .cre .bz i { font-size: 9.5px; margin-right: 1px; }
         .cre .jj { font-size: 14px; }
         .cre .lab { font-size: 10px; }
-        .cre .qn { font-size: 10.5px; }
-        .bfq { font-size: 9.5px; margin-top: 0; }
-        .shas { gap: 2px; min-height: 14px; flex-wrap: wrap; align-items: center; }
-        .sc { width: 15px; height: 15px; font-size: 10px; }
-        /* 四课 */
-        .ke { column-gap: 5px; margin-bottom: 9px; }
-        .kec .lab { height: 14px; font-size: 10px; letter-spacing: 0; gap: 2px; }
-        .kec .jj { height: 17px; font-size: 13px; }
-        .kec .up { height: 23px; font-size: 22px; }
-        .kec .dn { height: 18px; font-size: 16px; }
-        .kec .nt { height: 13px; font-size: 9.5px; }
-        .kec .yb { font-size: 9px; padding: 0 2px; }
-        .kec.yong::after { width: 40px; margin-top: 2px; }
-        /* 天地盘 */
-        .pan { grid-template-rows: repeat(4, 60px); max-width: 100%; }
-        .pc { padding: 3px 4px; }
-        .pc .jj { font-size: 13px; line-height: 1.05; display: flex; align-items: center;
-                  justify-content: center; }
-        .pc .tz { font-size: 20px; }
-        .pc .dbz { right: 4px; top: 4px; font-size: 10px; }
-        .pc .dg { position: relative; display: block; min-height: 16px; font-size: 10px;
-                  letter-spacing: 0; }
-        .pc .dg > span:first-child { position: absolute; right: 0; bottom: 0; }
-        .pc .dg .shas { position: absolute; left: 0; bottom: 0; display: flex;
-                         flex-wrap: wrap; gap: 1px 3px; justify-content: flex-start;
-                         width: calc(100% - 12px); }
-        .pc .dg .sha { font-size: 9.5px; }
-        .pc .cs { left: 4px; top: 4px; font-size: 10px; }
-        .gsh .sc { width: 17px; height: 17px; font-size: 10px; }
-        .pc.center { padding: 4px 6px; }
-        .pc.center .rd { font-size: 11px; line-height: 1.5; }
-        .pc.center .kt { font-size: 17px; letter-spacing: 1px; margin: 4px 0 3px; }
-        .pc.center .kt em { font-size: 10px; margin-left: 4px; }
-        .pc.center .sub { font-size: 10.5px; line-height: 1.6; }
-        .pc.center .krow { font-size: 11px; gap: 3px; margin-top: 3px; }
-        .pc.center .krow .circ { font-size: 11px; padding: 0 6px; line-height: 1.4; }
-        .pc.center .krow .fno { font-size: 9.5px; }
-        .pc.center .knote { margin-top: 2px; font-size: 9.5px; line-height: 1.45; padding: 0 3px; }
+        .cre .qn { font-size: 9.5px; white-space: nowrap; }
+        .bfq { font-size: 8.5px; line-height: 1.35; margin-top: 1px; white-space: normal; text-align: center; }
+        .shas { gap: 2px; min-height: 14px; flex-wrap: nowrap; align-items: center; }
+        .sc { width: 14px; height: 14px; font-size: 9px; }
+        /* 四课：排在右侧三传下方，四列自右而左一至四课 */
+        .ke { column-gap: 2px; margin: 0; width: 100%; }
+        .kec .lab { height: 15px; font-size: 10px; letter-spacing: 0; gap: 1px; }
+        .kec .jj { height: 15px; font-size: 11.5px; }
+        .kec .up { height: 26px; font-size: 23px; line-height: 1.05; }
+        .kec .dn { height: 20px; font-size: 16px; line-height: 1.1; }
+        .kec .nt { height: auto; min-height: 12px; font-size: 8.5px; letter-spacing: 0; white-space: normal; }
+        .kec .yb { font-size: 8px; padding: 0 2px; }
+        .kec.yong::after { width: 28px; margin-top: 2px; }
+        /* 天地盘：收在左侧，与右侧三传四课同处一框 */
+        .pan { grid-template-rows: repeat(4, minmax(0, 1fr)); max-width: none; width: 100%;
+               margin: 0; gap: 1px; background: var(--line); border: 0; }
+        .pc { padding: 2px 3px; border: 0; background: #fff;
+              display: grid; grid-template-columns: 12px minmax(0, 1fr);
+              grid-template-rows: 11px minmax(0, 1fr) 14px; align-items: center; }
+        .pc .jj { grid-column: 1; grid-row: 2; font-size: 11.5px; line-height: 1.05;
+                  display: flex; align-items: center; justify-content: center; }
+        .pc .tz { grid-column: 2; grid-row: 2; font-size: 24px; line-height: 1; }
+        .pc .dbz { right: 3px; top: 3px; font-size: 9px; }
+        .pc .dg { grid-column: 1 / 3; grid-row: 3; position: static;
+                  display: flex; justify-content: space-between;
+                  align-items: flex-end; min-height: 14px; font-size: 9px;
+                  letter-spacing: 0; gap: 1px; }
+        .pc .dg > span:first-child { position: static; }
+        .pc .dg .shas { position: static; display: flex; flex-wrap: nowrap;
+                         gap: 1px; justify-content: flex-end; width: auto; min-height: 0; }
+        .pc .dg .sha { font-size: 8.5px; }
+        .pc .cs { left: 3px; top: 3px; font-size: 9px; }
+        .gsh .sc { width: 13px; height: 13px; font-size: 8.5px; }
+        .pc.center { display: flex; flex-direction: column; align-items: center;
+                     justify-content: center; padding: 4px 3px; }
+        .pc.center .rd, .pc.center .krow, .pc.center .knote { display: none; }
+        .pc.center .kt { font-size: 15px; letter-spacing: .5px; line-height: 1.28; margin: 0; }
+        .pc.center .kt em { font-size: 10px; margin-left: 2px; }
         .ft { margin-top: 14px; padding-top: 10px; font-size: 11.5px; line-height: 1.8; }
-        /* 横向课盘退为单列：天地盘在上，三传、四课在下 */
-        .board { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
-        /* 手机上四课三传提到天地盘上方，先看课传再看盘 */
-        .br { order: -1; }
-        .bl { border-top: 1px solid var(--line2); padding-top: 7px; }
-        .pan { aspect-ratio: auto; }
-        .br { gap: 8px; }
+        /* 手机沿用横向课盘：左天地盘，右上三传、右下四课 */
+        .board { grid-template-columns: 50% minmax(0, 1fr); column-gap: 0; row-gap: 0;
+                 align-items: stretch; border: 1px solid var(--line); width: 100%; }
+        .bl { order: 0; border-top: 0; padding-top: 0; min-width: 0; display: flex; }
+        .br { order: 0; gap: 5px; padding: 4px 4px 5px; border-left: 1px solid var(--line);
+              min-width: 0; justify-content: space-between; }
+        .pan { aspect-ratio: auto; flex: 1; height: auto; min-height: 210px; }
         .board .ke { margin-bottom: 0; }
-        .bk { border-top: 1px solid var(--line2); margin: 1px 0; }
-        .sign { margin-top: 2px; }
+        .bk { border-top: 1px solid var(--line2); margin: 0; }
+        .sign { margin-top: 4px; }
         .seal { padding: 2px 4px 3px; font-size: 9px; letter-spacing: 1px; text-indent: 1px; }
     }
 
@@ -528,13 +559,20 @@ function saveLrImage(btn){
     var src = document.querySelector('.wrap').cloneNode(true);
     var kill = src.querySelectorAll('.bar,.topbar,.uitools,button');
     for(var i=kill.length-1;i>=0;i--) kill[i].parentNode.removeChild(kill[i]);
-    var box = document.createElement('div');
-    box.style.cssText = 'position:fixed;left:-9999px;top:0;width:' + W + 'px;background:#fff;padding:28px 30px 30px;box-sizing:border-box;';
-    box.innerHTML = '<style>' + css + '</style><div class="wrap" style="zoom:1;max-width:none;margin:0;padding:0;width:auto">' + src.innerHTML + '</div>';
-    document.body.appendChild(box);
-    var H = Math.ceil(box.getBoundingClientRect().height);
-    var inner = box.innerHTML.replace(/<br>/g, '<br/>');
-    document.body.removeChild(box);
+    /* 用 760px 宽的 iframe 量高，保证与 SVG 以 760px 视口渲染时套用同一档样式（电脑、手机存图一致） */
+    var fr = document.createElement('iframe');
+    fr.setAttribute('scrolling', 'no');
+    fr.style.cssText = 'position:fixed;left:-9999px;top:0;width:' + W + 'px;height:1200px;border:0;visibility:hidden;';
+    document.body.appendChild(fr);
+    var fd = fr.contentDocument;
+    var fst = fd.createElement('style');
+    fst.textContent = css + '\nhtml,body{margin:0;overflow:hidden;background:#fff} body{padding:28px 30px 30px;box-sizing:border-box;width:' + W + 'px}';
+    fd.head.appendChild(fst);
+    fd.body.innerHTML = '<div class="wrap" style="zoom:1;max-width:none;margin:0;padding:0;width:auto">' + src.innerHTML + '</div>';
+    var wr = fd.querySelector('.wrap');
+    var H = Math.ceil((wr ? wr.getBoundingClientRect().bottom : fd.body.getBoundingClientRect().height) + 30);
+    document.body.removeChild(fr);
+    var inner = ('<style>' + css + '</style><div class="wrap" style="zoom:1;max-width:none;margin:0;padding:0;width:auto">' + src.innerHTML + '</div>').replace(/<br>/g, '<br/>');
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '">' +
       '<foreignObject x="0" y="0" width="100%" height="100%">' +
       '<div xmlns="http://www.w3.org/1999/xhtml" style="width:' + W + 'px;height:' + H + 'px;background:#fff;padding:28px 30px 30px;box-sizing:border-box;font-family:\'Songti SC\',\'STSong\',\'SimSun\',serif;color:#1b1a18">' +
@@ -643,6 +681,21 @@ document.getElementById('sheet').addEventListener('click', function(e){
 });
 APP.addEventListener('click', function(e){
   var t = e.target;
+  var cen = t && t.closest ? t.closest('.pc.center') : null;
+  if(cen){
+    var h = '<b>' + nodeText(cen, '.kt') + '</b>';
+    var rows = cen.querySelectorAll('.krow');
+    for(var k=0;k<rows.length;k++){
+      var parts = [], ch = rows[k].children;
+      for(var j=0;j<ch.length;j++){ var ptx = ch[j].textContent.replace(/\s+/g,' ').trim(); if(ptx) parts.push(ptx); }
+      var tx = parts.join(' ').trim();
+      if(tx) h += '<br>' + tx;
+    }
+    var kn = nodeText(cen, '.knote');
+    if(kn) h += '<br>' + kn;
+    openSheet(h + '<span class="hint">课体取法见《六壬大全》课经与《毕法赋》。</span>');
+    return;
+  }
   var pc = t && t.closest ? t.closest('.pc') : null;
   if(pc && !pc.classList.contains('center')){
     var jiang = nodeText(pc, '.jj'), di = nodeText(pc, '.dbz'), tian = nodeText(pc, '.tz'), cs = nodeText(pc, '.cs');
