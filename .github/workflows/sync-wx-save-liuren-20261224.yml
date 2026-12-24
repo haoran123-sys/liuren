@@ -1,0 +1,26 @@
+name: sync-wx-save-liuren-20261224
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-wx-save-liuren-20261224.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify
+        run: |
+          curl -fsSL --max-time 90 --retry 2 'https://aka.doubaocdn.com/s/ZfbdV7FVLg' -o /tmp/index.html
+          echo 'ef9d5ed561cb5bf1666fab0084580eaa267c747a5c41d8166d88550ac5cae961  /tmp/index.html' | sha256sum -c -
+          cp /tmp/index.html index.html
+      - name: Commit and push
+        run: |
+          git config user.name 'haoran123-sys'
+          git config user.email 'haoran123-sys@users.noreply.github.com'
+          git add index.html
+          git commit -m '存白底图支持微信内长按保存'
+          git push origin HEAD:main
