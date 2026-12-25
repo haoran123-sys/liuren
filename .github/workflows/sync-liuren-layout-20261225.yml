@@ -1,0 +1,29 @@
+name: sync-liuren-layout-20261225
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-liuren-layout-20261225.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify
+        run: |
+          curl -fsSL --max-time 90 --retry 2 'https://aka.doubaocdn.com/s/2qX8Do3Usr' -o /tmp/index.html
+          echo 'bb7e4228dce001113c1f7f8d83061f7df473b5c0b8a14b66d314697944f11f4f  /tmp/index.html' | sha256sum -c -
+          curl -fsSL --max-time 90 --retry 2 'https://aka.doubaocdn.com/s/jLC8gS9Stc' -o /tmp/liuren.js
+          echo '0f6a381b2372076e460382cb9cdbbff493bf98078a52080301807cde99c57fe9  /tmp/liuren.js' | sha256sum -c -
+          cp /tmp/index.html index.html
+          cp /tmp/liuren.js liuren.js
+      - name: Commit and push
+        run: |
+          git config user.name 'haoran123-sys'
+          git config user.email 'haoran123-sys@users.noreply.github.com'
+          git add index.html liuren.js
+          git commit -m '大六壬课盘排布精修：左右等高、四课对齐、长标题单行适配'
+          git push origin HEAD:main
