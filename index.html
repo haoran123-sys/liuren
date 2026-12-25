@@ -49,13 +49,13 @@
     .mlines .g { color: var(--gray); }
 
     /* 三传：四列与四课共用同一列网格，上下逐列对正 */
-    .chuan { display: flex; flex-direction: column; row-gap: 12px;
-             margin: 0 auto 40px; width: 100%; max-width: none; }
+    .chuan { display: flex; flex-direction: column; row-gap: 8px;
+             margin: 0; width: 100%; height: 100%; }
     .cre { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
            grid-template-rows: 1fr 1fr; column-gap: var(--cg); align-items: center;
-           min-height: 58px; }
-    .cre .lab { grid-column: 1; grid-row: 1; align-self: end; color: var(--red); font-size: 13px; letter-spacing: 1px; text-align: center; line-height: 1.25; }
-    .cre .qn { grid-column: 1; grid-row: 2; align-self: start; color: var(--gray); font-size: 12px; letter-spacing: 0; text-align: center; line-height: 1.35; }
+           min-height: 54px; flex: 1 1 0; }
+    .cre .lab { grid-column: 1; grid-row: 1; align-self: end; color: var(--red); font-size: 13px; letter-spacing: 1px; text-align: center; line-height: 1.2; padding-bottom: 1px; }
+    .cre .qn { grid-column: 1; grid-row: 2; align-self: start; color: var(--gray); font-size: 12px; letter-spacing: 0; text-align: center; line-height: 1.25; padding-top: 1px; }
     .cre .bz { grid-column: 2; grid-row: 1 / 3; align-self: center;
                font-size: 46px; line-height: 1.02; display: flex; align-items: center;
                justify-content: center; white-space: nowrap; padding-bottom: 0; }
@@ -84,9 +84,9 @@
     /* 四课：四列等宽，与三传同一列宽与列距 */
     .ke { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--cg);
           width: 100%; max-width: 620px; margin: 0 auto 42px; }
-    .kec { display: flex; flex-direction: column; align-items: center; width: 100%; }
-    .kec .lab { height: 24px; display: flex; align-items: center; justify-content: center; gap: 4px;
-                font-size: 12.5px; color: var(--gray); letter-spacing: 2px; }
+    .kec { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .kec .lab { position: relative; height: 24px; display: flex; align-items: center; justify-content: center;
+                font-size: 12.5px; color: var(--gray); letter-spacing: 0; }
     .kec .jj { height: 32px; display: flex; align-items: center; justify-content: center;
                font-size: 21px; color: #3a3531; letter-spacing: 0; }
     .kec .up { height: 58px; display: flex; align-items: center; justify-content: center;
@@ -103,16 +103,21 @@
     .zs1 { color: rgba(156,50,50,.8); }
     .bfq { font-size: 11px; color: var(--red); letter-spacing: 0; opacity: .9;
            white-space: nowrap; margin-top: 2px; font-weight: normal; }
-    .kec .yb { font-style: normal; font-size: 11px; border: 1px solid var(--line);
+    .kec .yb { position: absolute; left: calc(50% + 9px); top: 50%; transform: translateY(-50%);
+               font-style: normal; font-size: 10px; line-height: 1.35; border: 1px solid var(--line);
                color: var(--red); padding: 0 3px; }
     .kec.yong .up, .kec.yong .dn { text-shadow: 0 0 .6px rgba(156,50,50,.35); }
-    .kec.yong::after { content: ""; display: block; width: 62px; border-top: 1px solid rgba(156,50,50,.45);
-                       margin-top: 8px; }
+    /* 四课最下一行统一留高，仅发用课画朱线，四列底边齐平 */
+    .kec .bfq { height: 18px; margin-top: 0; display: flex; align-items: center; justify-content: center;
+                font-size: 11px; line-height: 1; letter-spacing: .5px; white-space: nowrap; }
+    .kec.yong .bfq { width: 62px; padding-bottom: 2px; border-bottom: 1px solid rgba(156,50,50,.45); }
 
-    /* 横向课盘：天地盘居左，三传在上、四课在下居右 */
+    /* 横向课盘：天地盘居左，三传在上、四课在下居右；左右上下齐平 */
     .board { display: grid; grid-template-columns: 400px minmax(0, 1fr);
-             column-gap: 30px; align-items: start; max-width: 860px; margin: 0 auto; }
-    .br { --cg: 12px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+             column-gap: 30px; align-items: stretch; max-width: 860px; margin: 0 auto; }
+    .bl { display: flex; min-width: 0; }
+    .br { --cg: 12px; display: grid; grid-template-rows: 1fr auto auto; row-gap: 12px;
+          align-items: stretch; min-width: 0; }
     .bk { border-top: 1px solid var(--line2); margin: 0; }
     .board .ke, .board .chuan { max-width: none; margin: 0; }
 
@@ -140,7 +145,10 @@
                  text-align: center; padding: 10px; border-right: 1px solid var(--line2);
                  border-bottom: 1px solid var(--line2); }
     .pc.center .rd { font-size: 14px; color: var(--gray); letter-spacing: 1.5px; line-height: 1.9; }
-    .pc.center .kt { font-size: 30px; letter-spacing: 6px; text-indent: 5px; margin: 10px 0 8px; }
+    .pc.center .kt { font-size: 25px; letter-spacing: 2px; text-indent: 2px; line-height: 1.2;
+                     margin: 8px 0 7px; white-space: nowrap; }
+    .pc.center .kt.kt-long { font-size: 19px; letter-spacing: .5px; text-indent: .5px; }
+    .pc.center .kt.kt-ultra { font-size: 16px; letter-spacing: 0; text-indent: 0; }
     .pc.center .kt em { font-style: normal; font-size: 15px; letter-spacing: 1px; color: var(--gray);
                         margin-left: 8px; }
     .pc.center .sub { font-size: 12px; color: var(--gray); line-height: 2.1; letter-spacing: .5px; }
@@ -178,11 +186,11 @@
             padding: 5px 7px 6px; line-height: 1.25; font-size: 12.5px; letter-spacing: 2px;
             text-indent: 2px; opacity: .92; }
 
-    /* 平板与手机横屏：横向课盘收窄但不出界 */
-    @media (min-width: 641px) and (max-width: 850px) {
-        .board { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); column-gap: 16px; }
+    /* 平板与手机横屏：左右等宽，右栏三传四课随天地盘等高排布 */
+    @media (min-width: 641px) and (max-width: 800px) {
+        .board { grid-template-columns: minmax(0, 50%) minmax(0, 1fr); column-gap: 10px; }
         .pan { max-width: 100%; }
-        .br { --cg: 8px; }
+        .br { --cg: 8px; row-gap: 8px; }
         .pc { padding: 14px 3px 2px; }
         .pc .jj { font-size: 16px; }
         .pc .tz { font-size: 28px; margin-top: 2px; }
@@ -191,25 +199,30 @@
         .pc > .dg .sc { width: 14px; height: 14px; font-size: 9px; }
         .pc.center .rd, .pc.center .knote { display: none; }
         .pc.center { padding: 6px 3px; }
-        .pc.center .kt { font-size: 22px; letter-spacing: 1px; margin: 0 0 3px; }
+        .pc.center .kt { font-size: clamp(16px, 2.8vw, 22px); letter-spacing: 1px; text-indent: 1px; margin: 0 0 3px; }
+        .pc.center .kt.kt-long { font-size: clamp(12px, 2vw, 16px); letter-spacing: 0; text-indent: 0; }
+        .pc.center .kt.kt-ultra { font-size: clamp(10.5px, 1.7vw, 14px); letter-spacing: 0; text-indent: 0; }
         .pc.center .kt em { font-size: 11px; margin-left: 2px; }
         .pc.center .krow { flex-wrap: nowrap; gap: 3px; margin-top: 2px; font-size: 9.5px; letter-spacing: 0; line-height: 1.3; }
         .pc.center .krow .tag { font-size: 9.5px; letter-spacing: 0; }
         .pc.center .krow .circ { font-size: 9.5px; padding: 0 4px; line-height: 1.4; letter-spacing: 0; }
         .pc.center .krow .fno { font-size: 9px; letter-spacing: 0; }
-        .chuan { row-gap: 8px; width: 100%; }
-        .cre { min-height: 48px; }
+        .chuan { row-gap: 4px; width: 100%; }
+        .cre { flex: 1 1 0; min-height: 38px; }
         .cre .bz { font-size: 36px; }
         .cre .bz i { font-size: 11px; }
         .cre .lab, .cre .qn { font-size: 12px; }
         .cre .jj { font-size: 17px; }
-        .shas { flex-wrap: wrap; min-height: 20px; }
+        .shas { flex-wrap: nowrap; min-height: 20px; }
         .sc { width: 18px; height: 18px; font-size: 11px; }
-        .kec .lab { font-size: 12px; }
+        .kec .lab { height: 20px; font-size: 12px; }
         .kec .jj { height: 24px; font-size: 17px; }
-        .kec .up { height: 46px; font-size: 38px; }
-        .kec .dn { height: 34px; font-size: 27px; }
-        .kec .nt { font-size: 10px; }
+        .kec .up { height: 44px; font-size: 38px; }
+        .kec .dn { height: 32px; font-size: 27px; }
+        .kec .nt { height: 16px; font-size: 10px; }
+        .kec .bfq { height: 16px; font-size: 9.5px; }
+        .kec.yong .bfq { width: 48px; }
+        .kec .yb { font-size: 9px; padding: 0 2px; left: calc(50% + 7px); }
     }
 
     @media (max-width: 640px) {
@@ -230,27 +243,28 @@
         .mlines { font-size: 10px; line-height: 1.5; letter-spacing: 0; text-align: left; }
         .mlines .k { letter-spacing: 0; }
         /* 三传：四列与四课逐列对正 */
-        .chuan { row-gap: 3px; margin: 0; width: 100%; }
-        .cre { min-height: 34px; }
+        .chuan { row-gap: 3px; margin: 0; width: 100%; height: auto; }
+        .cre { flex: none; min-height: 34px; }
         .cre .bz { font-size: 24px; }
         .cre .bz i { font-size: 9px; margin-right: 1px; }
         .cre .jj { font-size: 13px; }
         .cre .lab { font-size: 10px; }
         .cre .qn { font-size: 9px; white-space: nowrap; }
-        .bfq { font-size: 8.5px; line-height: 1.35; margin-top: 1px; white-space: normal; text-align: center; }
+        .bfq { font-size: 8px; line-height: 1.2; margin-top: 0; white-space: normal; text-align: center; }
         .shas { gap: 2px; min-height: 14px; flex-wrap: nowrap; align-items: center; }
         .cre .shas { gap: 1px; }
         .sc { width: 14px; height: 14px; font-size: 9px; }
         .cre .shas .sc { width: 13px; height: 13px; font-size: 8.5px; }
         /* 四课：排在右侧三传下方，四列自右而左一至四课 */
         .ke { margin: 0; width: 100%; }
-        .kec .lab { height: 15px; font-size: 10px; letter-spacing: 0; gap: 1px; }
+        .kec .lab { position: relative; height: 15px; font-size: 10px; letter-spacing: 0; }
         .kec .jj { height: 15px; font-size: 11.5px; }
         .kec .up { height: 26px; font-size: 23px; line-height: 1.05; }
         .kec .dn { height: 20px; font-size: 16px; line-height: 1.1; }
-        .kec .nt { height: auto; min-height: 12px; font-size: 8.5px; letter-spacing: 0; white-space: normal; }
-        .kec .yb { font-size: 8px; padding: 0 2px; }
-        .kec.yong::after { width: 28px; margin-top: 2px; }
+        .kec .nt { height: 14px; min-height: 14px; font-size: 8.5px; letter-spacing: 0; white-space: nowrap; }
+        .kec .bfq { height: 16px; font-size: 7.5px; letter-spacing: 0; white-space: nowrap; }
+        .kec.yong .bfq { width: 32px; }
+        .kec .yb { font-size: 8px; padding: 0 2px; left: calc(50% + 6px); }
         /* 天地盘：收在左侧，与右侧三传四课同处一框 */
         .pan { grid-template-rows: repeat(4, minmax(0, 1fr)); max-width: none; width: 100%;
                margin: 0; gap: 1px; background: var(--line); border: 0; }
@@ -262,7 +276,9 @@
         .pc > .dg .sc { width: 11px; height: 11px; font-size: 8px; }
         .pc.center { padding: 3px 2px; }
         .pc.center .rd, .pc.center .knote { display: none; }
-        .pc.center .kt { font-size: 15px; letter-spacing: .5px; line-height: 1.22; margin: 0 0 2px; }
+        .pc.center .kt { font-size: clamp(10px, 3.3vw, 13px); letter-spacing: 0; text-indent: 0; line-height: 1.25; margin: 0 0 2px; }
+        .pc.center .kt.kt-long, .pc.center .kt.kt-ultra { font-size: clamp(10px, 3.3vw, 13px); letter-spacing: 0; text-indent: 0; }
+        .pc.center .kt.kt-long .kt-b, .pc.center .kt.kt-ultra .kt-b { display: block; }
         .pc.center .kt em { font-size: 10px; margin-left: 2px; }
         /* 中宫保留课经与毕法两行，窄屏改为上下紧凑排列 */
         .pc.center .krow { flex-direction: column; align-items: center; gap: 0; margin-top: 2px;
@@ -275,8 +291,8 @@
         .board { grid-template-columns: 50% minmax(0, 1fr); column-gap: 0; row-gap: 0;
                  align-items: stretch; border: 1px solid var(--line); width: 100%; }
         .bl { order: 0; border-top: 0; padding-top: 0; min-width: 0; display: flex; }
-        .br { --cg: 2px; order: 0; gap: 5px; padding: 4px 4px 5px; border-left: 1px solid var(--line);
-              min-width: 0; justify-content: space-between; }
+        .br { --cg: 2px; order: 0; display: flex; flex-direction: column; justify-content: space-between;
+              gap: 0; padding: 4px 4px 5px; border-left: 1px solid var(--line); min-width: 0; }
         .pan { aspect-ratio: auto; flex: 1; height: auto; min-height: 218px; }
         .board .ke { margin-bottom: 0; }
         .bk { border-top: 1px solid var(--line2); margin: 0; }

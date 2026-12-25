@@ -613,8 +613,8 @@ function renderChart(ch) {
     H.push('<span class="jj">' + esc(j1(k.jiang)) + "</span>");
     H.push('<span class="up">' + esc(k.shang) + "</span>");
     H.push('<span class="dn">' + esc(k.xia) + "</span>");
-    H.push('<span class="nt">' + esc(k.note || k.rel || "") + (f.yong ? "·发用" : "") + "</span>");
-    if (bifaKi === i) H.push('<span class="bfq">' + esc(txt) + "</span>");
+    H.push('<span class="nt">' + esc(k.note || k.rel || "") + "</span>");
+    H.push('<span class="bfq">' + (bifaKi === i ? esc(txt) : "") + "</span>");
     H.push("</div>");
   });
   H.push("</div>");
@@ -636,7 +636,14 @@ function renderChart(ch) {
     H.push("</span></div></div>");
   });
   H.push('<div class="pc center">');
-  H.push('<div class="kt">' + esc(ch.ketiFull()) + "</div>");
+  const kf = ch.ketiFull();
+  const kfCls = kf.length >= 9 ? " kt-ultra" : (kf.length >= 8 ? " kt-long" : "");
+  let ktHtml = esc(kf);
+  const kfDot = kf.indexOf("·");
+  if (kfCls && kfDot >= 0) {
+    ktHtml = '<span class="kt-a">' + esc(kf.slice(0, kfDot + 1)) + '</span><span class="kt-b">' + esc(kf.slice(kfDot + 1)) + "</span>";
+  }
+  H.push('<div class="kt' + kfCls + '">' + ktHtml + "</div>");
   H.push('<div class="krow"><span class="tag">课经</span><span class="circ">' + esc(jing) + "</span></div>");
   H.push('<div class="krow"><span class="tag">毕法</span><span class="fno">第' + no
     + '法</span><span class="circ">' + esc(txt) + "</span></div>");
